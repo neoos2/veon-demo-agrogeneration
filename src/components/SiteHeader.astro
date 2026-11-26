@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+const links = [["Компанія", "#company"], ["Інвесторам", "#investors"], ["Події", "#events"], ["Культури", "#crops"], ["Контакти", "#contacts"]];
+const note = "Розділ у розробці";
+---
+<header class="site-header" data-rec="R-U003,R-U004,R-U009,P-R009">
+  <div class="site-header__bar container">
+    <a class="logo" href="#top" aria-label="AgroGeneration — на початок сторінки"><img src="logo.webp" width="188" height="55" alt="AgroGeneration" /></a>
+    <nav class="nav-desktop" aria-label="Основна навігація">
+      <ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+    </nav>
+    <div class="lang lang--desktop" aria-label="Мова сайту">
+      <span class="lang__cur" aria-current="true">UA</span>
+      <FutureLink note={note}>EN</FutureLink>
+      <FutureLink note={note}>FR</FutureLink>
+    </div>
+    <a class="btn btn--primary btn--header" href="mailto:contact@agrogeneration.com">Написати</a>
+    <details class="menu">
+      <summary class="menu__btn"><span class="menu__open">Меню</span><span class="menu__close">Закрити</span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Навігація (меню)">
+          <ul class="menu__main">{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+          <ul class="menu__future">
+            <li><FutureLink note={note}>Про компанію</FutureLink></li>
+            <li><FutureLink note={note}>Сталий розвиток</FutureLink></li>
+            <li><FutureLink note={note}>Фінансові звіти</FutureLink></li>
+            <li><FutureLink note={note}>Усі новини</FutureLink></li>
+          </ul>
+        </nav>
+        <p class="menu__tel"><a href="tel:+380577141194">+38 057 714 11 94 <small>Харків</small></a><a href="tel:+33155273840">+33 1 55 27 38 40 <small>Париж</small></a></p>
+        <div class="lang" aria-label="Мова сайту"><span class="lang__cur" aria-current="true">UA</span><FutureLink note={note}>EN</FutureLink><FutureLink note={note}>FR</FutureLink></div>
+      </div>
+    </details>
+  </div>
+</header>

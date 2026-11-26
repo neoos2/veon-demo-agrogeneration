@@ -1,0 +1,21 @@
+---
+import FutureLink from "./FutureLink.astro";
+const note = "Розділ у розробці";
+const future = ["Про компанію", "Сталий розвиток", "Керівництво", "Фінансові звіти", "Прес-релізи", "Фінансовий календар", "Загальні збори", "Регульована інформація", "Котирування", "Усі новини", "Кар'єра", "Політика конфіденційності"];
+---
+<footer class="site-footer" data-rec="R-U003,S-R008">
+  <div class="container site-footer__grid">
+    <div class="site-footer__id">
+      <p class="site-footer__name">AgroGeneration S.A.</p>
+      <p><a href="mailto:contact@agrogeneration.com">contact@agrogeneration.com</a></p>
+      <p><a href="tel:+380577141194">+38 057 714 11 94</a> · Харків</p>
+      <p><a href="tel:+33155273840">+33 1 55 27 38 40</a> · Париж</p>
+      <p><a href="https://www.facebook.com/agrogeneration/" target="_blank" rel="noopener noreferrer">AgroGeneration у Facebook</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сайту">
+      <ul>{future.map((t) => <li><FutureLink note={note}>{t}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="lang"><span class="lang__cur" aria-current="true">UA</span><FutureLink note={note}>EN</FutureLink><FutureLink note={note}>FR</FutureLink></div>
+  </div>
+  <div class="container site-footer__legal"><p>© AgroGeneration S.A.</p></div>
+</footer>

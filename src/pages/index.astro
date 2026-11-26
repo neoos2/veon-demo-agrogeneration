@@ -1,0 +1,219 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Pic from "../components/Pic.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/home.css";
+
+const note = "Розділ у розробці";
+const map = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const early = ["Озима пшениця", "Озимий ячмінь", "Озимий ріпак", "Горох", "Нут", "Льон"];
+const late = ["Соя", "Соняшник", "Кукурудза"];
+const principles = ["Професіоналізм", "Прозорість", "Турбота про землю й людей", "Патріотизм", "Інновації"];
+const field = [
+  { col: 2, date: "Осінь 2025", text: "Озимий сів під урожай 2026: ~9,1 тис. га", id: "C-014" },
+  { col: 4, date: "2026", text: "Ранні культури зібрано з ~11 500 га: ~46 800 т", id: "C-005" },
+  { col: 5, date: "Під урожай 2027", text: "Озимий сів: ~6,5 тис. га", id: "C-014" },
+];
+const corp = [
+  { col: 1, date: "Квітень 2025", text: "Продано два власні елеватори місткістю до 70\u00a0000\u00a0т", id: "C-007" },
+  { col: 2, date: "Жовтень 2025", text: "Підписано продаж господарства «Подолівська», 6 600 га", id: "C-004" },
+  { col: 3, date: "2025 рік", text: "Чистий прибуток 3,7 млн €", id: "C-012" },
+  { col: 4, date: "I півріччя 2026", text: "Виторг 10,0 млн €, EBITDA 2,1 млн €", id: "C-012" },
+  { col: 5, date: "23.11.2026", text: "Консолідація акцій 1:110, новий ISIN", id: "C-009" },
+];
+const org = {
+  "@context": "https://schema.org", "@type": "Organization", name: "AgroGeneration", legalName: "AgroGeneration S.A.",
+  email: "contact@agrogeneration.com", telephone: "+380577141194", sameAs: ["https://www.facebook.com/agrogeneration/"],
+  address: [
+    { "@type": "PostalAddress", streetAddress: "вул. Чернишевська, 66", addressLocality: "Харків", postalCode: "61002", addressCountry: "UA" },
+    { "@type": "PostalAddress", streetAddress: "19 бульвар Мальзерб", addressLocality: "Париж", postalCode: "75008", addressCountry: "FR" },
+  ],
+};
+---
+<Base lang="uk" title="AgroGeneration — зернові та олійні з Харківщини, акції ALAGR" description="Агрокомпанія AgroGeneration: близько 21 000 га на Харківщині, 9 культур, акції ALAGR на Euronext Growth Paris. Дані для інвесторів і контакти.">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(org)} /></Fragment>
+  <SiteHeader slot="header" />
+
+  <Section id="top" class="hero" rec="R-U001,R-U007,P-R001">
+    <div class="container hero__text">
+      <h1 data-rec="R-U001,SE-R006">AgroGeneration вирощує зернові та олійні на Харківщині з&nbsp;2007 року</h1>
+      <p class="hero__lead">Близько 21&nbsp;000&nbsp;га орних земель. Публічна компанія: акції ALAGR на Euronext Growth Paris.</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="#investors">Інвесторам</a>
+        <a class="btn btn--ghost" href="mailto:contact@agrogeneration.com">Написати</a>
+      </div>
+      <p class="hero__note"><a class="link-arrow" href="#investors"><time datetime="2026-11-23">З 23.11.2026</time>: консолідація акцій 1:110</a></p>
+    </div>
+    <div class="hero__horizon">
+      <div class="axis axis--hero" aria-hidden="true"><i></i></div>
+      <Pic class="hero__pic" name="pano" widths={[800, 1600, 2400]} w={2989} h={1038} sizes="100vw" eager alt="Комбайн New Holland збирає пшеницю на полі AgroGeneration"
+        mobile={{ name: "combine", widths: [640, 1300], w: 1300, h: 975, sizes: "100vw" }} />
+    </div>
+  </Section>
+
+  <Section id="investors" class="sec investors" rec="R-U002,R-U005,R-U006,R-U008" label="Інвесторам">
+    <div class="container grid">
+      <div class="investors__head">
+        <h2>Інвесторам: акція ALAGR після консолідації</h2>
+      </div>
+      <div class="investors__stock">
+        <p class="big-num" aria-label="Тікер ALAGR">ALAGR</p>
+        <dl class="facts">
+          <div><dt>Біржа</dt><dd>Euronext Growth Paris, з березня 2010 року<span data-fact="C-008" hidden></span></dd></div>
+          <div><dt><abbr title="міжнародний код цінного папера">ISIN</abbr> (міжнародний код цінного папера)</dt><dd>FR001401BA75, нові акції торгуються з <time datetime="2026-11-23">23.11.2026</time><span data-fact="C-009" hidden></span><br /><span class="muted">до консолідації: FR0010641449</span></dd></div>
+          <div><dt>Кількість нових акцій</dt><dd>2&nbsp;014&nbsp;421, з 23.11.2026<span data-fact="C-009" hidden></span></dd></div>
+          <div><dt>Консолідація</dt><dd>1:110, з 23.11.2026<span data-fact="C-009" hidden></span></dd></div>
+        </dl>
+      </div>
+      <div class="investors__results">
+        <h3>Результати</h3>
+        <div class="results">
+          <div class="result"><p class="period">I півріччя 2026</p>
+            <ul>
+              <li><span class="num">10,0 млн €</span> виторг</li>
+              <li><span class="num">2,1 млн €</span> <abbr title="прибуток до відсотків, податків і амортизації">EBITDA</abbr> (прибуток до відсотків, податків і амортизації)</li>
+              <li><span class="num">~1,0 млн €</span> чистий збиток</li>
+            </ul>
+          </div>
+          <div class="result"><p class="period">2025 рік</p>
+            <ul><li><span class="num">3,7 млн €</span> чистий прибуток</li></ul>
+          </div>
+        </div>
+
+        <h3 class="mt">Акціонери на 31.12.2025</h3>
+        <div class="holders" data-reveal>
+          <div class="holders__bar" aria-hidden="true">
+            <i style="flex-basis:56.9%" class="h1"></i><i style="flex-basis:9.89%" class="h2"></i><i style="flex-basis:33.21%" class="h3"></i>
+          </div>
+          <ul class="holders__list">
+            <li><span class="sw h1"></span><span class="num">56,90 %</span> NOVAAGRO Ukraine LLC</li>
+            <li><span class="sw h2"></span><span class="num">9,89 %</span> Libyan Foreign Bank</li>
+            <li><span class="sw h3"></span><span class="num">33,21 %</span> вільний обіг</li>
+          </ul>
+        </div>
+      </div>
+      <div class="investors__more">
+        <h3>Матеріали для інвесторів</h3>
+        <ul class="inline-list">
+          <li><FutureLink note={note}>Фінансові звіти</FutureLink></li>
+          <li><FutureLink note={note}>Прес-релізи</FutureLink></li>
+          <li><FutureLink note={note}>Фінансовий календар</FutureLink></li>
+          <li><FutureLink note={note}>Загальні збори</FutureLink></li>
+          <li><FutureLink note={note}>Регульована інформація</FutureLink></li>
+          <li><FutureLink note={note}>Котирування</FutureLink></li>
+        </ul>
+        <a class="btn btn--primary" href="mailto:contact@agrogeneration.com?subject=%D0%86%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BC">Написати інвесторам</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="company" class="sec company" rec="R-U008" label="Компанія в фактах">
+    <div class="container grid">
+      <h2 class="company__h">Компанія в фактах</h2>
+      <div class="company__text">
+        <p>Працюємо з <span class="num">березня 2007</span> року.</p>
+        <p>Обробляємо близько <span class="num">21&nbsp;000&nbsp;га</span> орних земель на Харківщині.</p>
+        <p>Близько <span class="num">180</span> працівників у <span class="num">2</span> виробничих господарствах і операційному центрі в Харкові.</p>
+        <p>До <span class="num">80&nbsp;000&nbsp;т</span> продукції на рік.</p>
+        <p class="src-line" data-fact="C-002 C-003 C-006">Дані на кінець 2025 року.</p>
+      </div>
+      <aside class="company__side">
+        <h3>Керівництво</h3>
+        <ul class="people">
+          <li><b>Віктор Шкарбан</b> голова ради директорів</li>
+          <li><b>Сергій Полумисний</b> член ради</li>
+          <li><b>Володимир Красовський</b> член ради</li>
+          <li><b>Ольга Шантирь</b> CEO</li>
+        </ul>
+        <p class="offices-note"><b>Харків</b> — операційний центр.<br /><b>Париж</b> — зареєстрований офіс компанії.</p>
+        <p><FutureLink note={note}>Усе про керівництво</FutureLink></p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section id="events" class="sec events" rec="R-U006" label="Рік компанії">
+    <div class="container">
+      <h2>Рік компанії: поле і біржа</h2>
+      <p class="lead">Квітень 2025 → листопад 2026 на одній осі: що робили в полі і що відбувалося в компанії.</p>
+      <div class="timeline">
+        <h3 class="track-title">Поле</h3>
+        <ol class="track track--field" data-reveal>
+          {field.map((e, i) => <li data-fact={e.id} style={`--col:${e.col};--reveal-delay:${i * 60}ms`}><p class="date">{e.date}</p><p>{e.text}</p></li>)}
+        </ol>
+        <div class="axis axis--tl" aria-hidden="true" data-reveal><i></i></div>
+        <h3 class="track-title">Біржа і компанія</h3>
+        <ol class="track track--corp" data-reveal>
+          {corp.map((e, i) => <li data-fact={e.id} style={`--col:${e.col};--reveal-delay:${i * 60}ms`}><p class="date">{e.date}</p><p>{e.text}</p></li>)}
+        </ol>
+      </div>
+      <p class="events__more"><FutureLink note={note}>Усі новини</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="crops" class="sec crops" rec="R-U010" label="Що ми вирощуємо">
+    <div class="container grid">
+      <h2 class="crops__h">Що ми вирощуємо</h2>
+      <div class="crops__names">
+        <h3>Ранні</h3>
+        <ul class="crop-list">{early.map((c) => <li>{c}</li>)}</ul>
+        <h3>Пізні</h3>
+        <ul class="crop-list">{late.map((c) => <li>{c}</li>)}</ul>
+        <p class="crops__fact">У 2026 році ранні культури зібрано з <span class="num">~11&nbsp;500&nbsp;га</span>, це <span class="num">~46&nbsp;800&nbsp;т</span>. Пшениця: <span class="num">~8&nbsp;700&nbsp;га</span>, <span class="num">~4,6&nbsp;т/га</span>.<span data-fact="C-005" hidden></span></p>
+      </div>
+      <figure class="crops__photo">
+        <Pic name="aerial" widths={[600, 900]} w={900} h={600} sizes="(min-width:1024px) 40vw, 100vw" alt="Аерофото: комбайни на жнивах AgroGeneration" />
+      </figure>
+      <div class="buyers">
+        <h3>Купівля продукції і співпраця</h3>
+        <p>Продаємо продукцію на внутрішньому ринку України й на експорт. У I півріччі 2026 року всі продажі були в Україні.<span data-fact="C-013" hidden></span></p>
+        <p class="buyers__actions"><a class="btn btn--primary" href="tel:+380577141194">Зателефонувати</a> <a class="btn btn--outline" href="mailto:contact@agrogeneration.com?subject=%D0%A1%D0%BF%D1%96%D0%B2%D0%BF%D1%80%D0%B0%D1%86%D1%8F">Написати нам</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="responsibility" class="sec resp" rec="P-R009" label="Як ми працюємо">
+    <div class="container grid">
+      <div class="resp__body">
+        <h2>Як ми працюємо</h2>
+        <blockquote class="mission"><p>Постачати якісне продовольство в Україну та світ, інвестуючи в технології та людський капітал і дбайливо ставлячись до землі та людей.</p></blockquote>
+        <ol class="principles">{principles.map((p, i) => <li><span class="n">{String(i + 1).padStart(2, "0")}</span>{p}</li>)}</ol>
+        <ul class="resp__facts">
+          <li>Уся техніка має датчики витрати пального та GPS-навігацію.</li>
+          <li>Підтримуємо школи, лікарні, дитячі будинки й дитячі футбольні команди в селах, де працюємо.</li>
+        </ul>
+        <p><FutureLink note={note}>Сталий розвиток</FutureLink></p>
+      </div>
+      <figure class="resp__photo">
+        <Pic name="drone" widths={[500, 780]} w={780} h={720} sizes="(min-width:1024px) 40vw, 100vw" alt="Вид зверху: комбайн збирає врожай на полі" />
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="sec contacts" rec="R-U003,P-R007,S-R008" label="Контакти">
+    <div class="container">
+      <h2>Контакти: Харків і Париж</h2>
+      <div class="offices">
+        <article class="office">
+          <h3>Харків</h3>
+          <p class="office__role">Операційний центр</p>
+          <p><a class="office__tel" href="tel:+380577141194">+38 057 714 11 94</a></p>
+          <address>вул. Чернишевська, 66, м. Харків, 61002, Україна</address>
+          <a class="link-arrow" href={map("вул. Чернишевська, 66, Харків, 61002, Україна")} target="_blank" rel="noopener noreferrer">Відкрити на карті</a>
+        </article>
+        <article class="office">
+          <h3>Париж</h3>
+          <p class="office__role">Зареєстрований офіс</p>
+          <p><a class="office__tel" href="tel:+33155273840">+33 1 55 27 38 40</a></p>
+          <address>19 бульвар Мальзерб, бізнес-центр REGUS, м. Париж, 75008, Франція</address>
+          <a class="link-arrow" href={map("19 boulevard Malesherbes, 75008 Paris, France")} target="_blank" rel="noopener noreferrer">Відкрити на карті</a>
+        </article>
+      </div>
+      <p class="contacts__mail"><span>Електронна пошта</span> <a href="mailto:contact@agrogeneration.com">contact@agrogeneration.com</a></p>
+    </div>
+  </Section>
+
+  <SiteFooter slot="footer" />
+</Base>

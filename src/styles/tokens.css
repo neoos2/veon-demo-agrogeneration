@@ -1,0 +1,40 @@
+/* Hallmark · shape: single-page corporate+IR · genre: modern-minimal · theme: custom · job: hire (перевірити компанію → написати) · idea: "Поле і біржа на одній осі часу: у кожної цифри є дата" · vibe: "точно, по-земному, відкрито, з датою"
+ * paper: #EEF0EA / #004640 · accent: #E3B341 · display: Geologica · body: Golos Text · hero: зелене поле з H1 і фактом над панорамою-горизонтом зі соломенною віссю · nav: біла липка шапка, 4 якорі + «Написати» · footer: компактний #00302C, контакти і майбутні розділи · imagery: client photos · surface: absolute (white from the client palette; 40 and 41 pass) · signature: двоколійна шкала року «Поле / Біржа і компанія»
+ * axes: light+dark/grotesk-sans/chromatic-teal (бренд) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, motion limited to axis, timeline and bar by concept; no extra effects added */
+/* Hallmark · waive 7b · surface: absolute declared, 40 and 41 pass · #FFFFFF is in the approved palette (design/concept.md veon-concept colors) and the white header keeps the client logo readable */
+/* Client design tokens from design/concept.md (veon-concept). Fonts are self-hosted woff2 (see Base.astro @font-face). */
+:root {
+  --color-brand: #004640;
+  --color-brand-deep: #00302C;
+  --color-accent: #E3B341;
+  --color-bg: #EEF0EA;
+  --color-surface: #FFFFFF;
+  --color-text: #0F1E1B;
+  --color-muted: #4B5B56;
+  --color-line: #C9CFC6;
+  --color-line-on-brand: rgba(255, 255, 255, .28);
+  --color-accent-ink: #0F1E1B;
+  --color-on-brand: #FFFFFF;
+  --color-on-brand-soft: #EEF0EA;
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1280px;
+  --header-h: 72px;
+  --gutter: 16px;
+  --fs-small: .875rem;
+  --fs-text: 1.0625rem;
+  --fs-lead: 1.25rem;
+  --fs-h3: 1.5625rem;
+  --fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.25rem, 1.3rem + 4vw, 4.5rem);
+  --fs-num: clamp(3rem, 1.8rem + 5vw, 6.5rem);
+  --section-y: clamp(64px, 8vw, 128px);
+}
+@media (min-width: 768px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --header-h: 72px; } }
+@media (max-width: 767px) { :root { --header-h: 60px; } }

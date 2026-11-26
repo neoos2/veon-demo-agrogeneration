@@ -1,0 +1,17 @@
+---
+// Optimised client photo: AVIF/WebP + srcset, width/height, lazy unless `eager`. Relative urls (sub-path safe).
+interface Variant { name: string; widths: number[]; w: number; h: number; }
+interface Props extends Variant { alt: string; sizes: string; eager?: boolean; mobile?: Variant & { media?: string; sizes?: string }; class?: string; rec?: string; }
+const { name, widths, w, h, alt, sizes, eager = false, mobile, class: cls, rec } = Astro.props;
+const set = (n: string, ws: number[], ext: string) => ws.map((x) => `img/${n}-${x}.${ext} ${x}w`).join(", ");
+const fallback = `img/${name}-${widths[widths.length > 1 ? 1 : 0]}.webp`;
+---
+<picture class={cls} data-rec={rec}>
+  {mobile && (<>
+    <source media={mobile.media ?? "(max-width: 767px)"} type="image/avif" srcset={set(mobile.name, mobile.widths, "avif")} sizes={mobile.sizes ?? "100vw"} />
+    <source media={mobile.media ?? "(max-width: 767px)"} type="image/webp" srcset={set(mobile.name, mobile.widths, "webp")} sizes={mobile.sizes ?? "100vw"} />
+  </>)}
+  <source type="image/avif" srcset={set(name, widths, "avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set(name, widths, "webp")} sizes={sizes} />
+  <img src={fallback} width={w} height={h} alt={alt} loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={eager ? "high" : undefined} />
+</picture>
